@@ -1,8 +1,20 @@
 import './App.css'
 import Button from './components/Button'
 import Card from './components/Card'
+import Navigation, {
+  type NavigationLink,
+} from './components/Navigation/Navigation'
 import SectionHeading from './components/SectionHeading'
 import Tag from './components/Tag'
+
+const navigationLinks: NavigationLink[] = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
+]
 
 const twoColumnCards = [
   {
@@ -37,16 +49,10 @@ const threeColumnCards = [
   },
 ]
 
-function App() {
-  if (!import.meta.env.DEV) {
-    return (
-      <main className="app-shell" aria-label="Vadim Zubchenko portfolio"></main>
-    )
-  }
-
+function LayoutPreview() {
   return (
-    <main className="preview-page" aria-label="Layout preview">
-      <header className="section preview-intro">
+    <main className="preview-page__content" aria-label="Layout preview">
+      <header className="section preview-intro" id="home">
         <div className="container preview-intro__content">
           <p className="preview-eyebrow">Temporary development preview</p>
           <SectionHeading
@@ -146,10 +152,7 @@ function App() {
         </div>
       </section>
 
-      <section
-        className="section section--compact"
-        aria-labelledby="tags-title"
-      >
+      <section className="section section--compact" aria-labelledby="tags-title">
         <div className="container">
           <SectionHeading
             id="tags-title"
@@ -192,6 +195,21 @@ function App() {
         </div>
       </section>
     </main>
+  )
+}
+
+function App() {
+  if (!import.meta.env.DEV) {
+    return (
+      <main className="app-shell" aria-label="Vadim Zubchenko portfolio"></main>
+    )
+  }
+
+  return (
+    <>
+      <Navigation brand="Vadim Zubchenko" links={navigationLinks} />
+      <LayoutPreview />
+    </>
   )
 }
 
