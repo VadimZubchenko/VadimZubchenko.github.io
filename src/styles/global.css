@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './typography.css';
+@import './layout.css';
 
 *,
 *::before,
@@ -71,14 +72,6 @@ a:hover {
 ::selection {
   background-color: var(--color-accent);
   color: var(--color-accent-foreground);
-}
-
-.container {
-  width: min(
-    calc(100% - 2 * var(--container-gutter)),
-    var(--container-max-width)
-  );
-  margin-inline: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

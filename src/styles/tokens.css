@@ -46,9 +46,14 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
 
-  --container-max-width: 72rem;
+  --container-max-width: 70rem;
   --container-gutter: clamp(1rem, 4vw, 2rem);
+  --section-space: clamp(var(--space-12), 7vw, var(--space-24));
+  --section-space-compact: clamp(var(--space-8), 5vw, var(--space-16));
+  --layout-grid-gap: var(--space-6);
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
